@@ -202,6 +202,51 @@ body.maison-mode #maison-app{display:block}
 .mg-idee.fait .mg-idee-txt{text-decoration:line-through}
 .mg-idee-check{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--green);flex-shrink:0;padding:0 2px;line-height:1}
 .mg-idee-txt{flex:1;cursor:pointer;word-break:break-word}
+/* ── Margot — createur de personnages ── */
+.cp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cp-carte{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 10px 14px;cursor:pointer;font-family:inherit;color:var(--text);transition:.2s}
+.cp-carte:hover{border-color:var(--green);transform:translateY(-2px)}
+.cp-carte-img{display:block;width:100%;background:var(--green-light);border-radius:var(--radius-sm);overflow:hidden}
+.cp-carte-img svg{display:block;width:100%;height:auto}
+.cp-carte-nom{font-weight:700;font-size:.95rem;color:var(--green-dark);word-break:break-word}
+.cp-mini{width:52px;height:56px;flex-shrink:0}.cp-mini svg{width:100%;height:100%}
+.cp-vide{width:130px;margin:0 auto 12px;opacity:.75}.cp-vide svg{display:block;width:100%}
+.cp-editeur{padding-bottom:70px}
+.cp-scene{position:sticky;top:56px;z-index:5;margin:-16px -16px 0;padding:10px 16px;background:var(--green-light);border-bottom:1px solid var(--border)}
+.cp-editeur{--cp-h:min(35vh,320px)}
+.cp-apercu{height:var(--cp-h)}
+.cp-apercu svg{display:block;width:100%;height:100%}
+.cp-zoom{position:absolute;right:12px;bottom:12px}
+.cp-onglets{position:sticky;top:calc(56px + var(--cp-h) + 21px);z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:14px 16px 10px;scrollbar-width:none}
+.cp-onglets::-webkit-scrollbar{display:none}
+.cp-onglets button{flex-shrink:0;padding:8px 15px;font-size:.86rem;font-weight:600;color:var(--green-dark);font-family:inherit}
+.cp-onglets button.on{color:#fff}
+.cp-champ{margin-bottom:22px}
+.cp-champ h3{font-size:.95rem;color:var(--green-dark);margin-bottom:8px}
+.cp-champ .mg-muted{margin:-4px 0 8px}
+.cp-vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.cp-vignette{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius-sm);padding:5px 4px 8px;cursor:pointer;font-family:inherit;font-size:.76rem;line-height:1.2;color:var(--text)}
+.cp-vignette span{display:block;width:100%;height:78px;overflow:hidden;border-radius:5px}
+.cp-vignette svg{display:block;width:100%;height:100%}
+.cp-vignette,.cp-pastille,.cp-libre input{scroll-margin:calc(56px + var(--cp-h) + 90px) 0 90px}
+.cp-vignette:hover{border-color:var(--text-muted)}
+.cp-vignette.on{border-color:var(--green);background:var(--green-light);font-weight:700;color:var(--green-dark)}
+.cp-couleurs{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.cp-pastille{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.22);cursor:pointer;padding:0}
+.cp-pastille.on{outline:3px solid var(--green);outline-offset:2px}
+.cp-libre{display:inline-flex;align-items:center;gap:7px;margin:0;height:38px;padding:0 13px 0 6px;border:1.5px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;color:var(--text);font-size:.82rem}
+.cp-libre.on{border-color:var(--green);background:var(--green-light);color:var(--green-dark)}
+.cp-libre input{width:28px;height:28px;border:none;padding:0;background:none;cursor:pointer}
+.cp-carte:focus-visible,.cp-vignette:focus-visible,.cp-onglets button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cp-barre{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--border)}
+.cp-barre .btn{flex:1;max-width:220px;justify-content:center;padding:12px 18px}
+@media(min-width:760px){
+  .cp-editeur{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+  .cp-scene{margin:0;top:72px;border:1px solid var(--border);border-radius:var(--radius)}
+  .cp-apercu{height:min(60vh,520px);padding-bottom:40px}
+  .cp-vignette,.cp-pastille,.cp-libre input{scroll-margin:180px 0 90px}
+  .cp-onglets{top:56px;flex-wrap:wrap;margin:-16px 0 0;padding:16px 0}
+}
 /* ── Margot — conseils d'ecriture ── */
 .mg-guide-cta{display:flex;align-items:center;gap:12px;background:var(--amber-light);border:1.5px solid var(--amber);border-radius:var(--radius);padding:13px 16px;margin-bottom:14px;cursor:pointer;font-size:.9rem;transition:.15s}
 .mg-guide-cta:hover{background:#fbedd3}
@@ -618,6 +663,7 @@ function ensureStateFields() {
   if (!state.margot.jeux) state.margot.jeux = [];
   if (!state.margot.histoires) state.margot.histoires = [];
   if (!state.margot.idees) state.margot.idees = [];
+  if (!state.margot.personnages) state.margot.personnages = [];
   state.margot.jeux.forEach(j => {
     if (!j.scenes) j.scenes = [];
     if (!j.jauges) j.jauges = [];
@@ -1070,6 +1116,20 @@ function renderMargotSpace() {
       content = renderJeuGestion();
     }
 
+  } else if (_margotTab === 'personnages') {
+    const perso = (_margotId && _margotId !== 'nouveau') ? cpPerso(_margotId) : null;
+    if (_margotId === 'nouveau' || perso) {
+      title = perso ? perso.nom : 'Nouveau personnage'; back = '#margot/personnages'; showNav = false;
+      content = renderPersoEditeur(perso ? perso.id : null);
+    } else if (_margotId) {
+      title = 'Mes personnages'; back = '#margot/personnages';
+      content = `<div class="empty-state"><p>Ce personnage n'existe plus.</p>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="navigate('#margot/personnages')">Retour aux personnages</button></div>`;
+    } else {
+      title = 'Créateur de personnages'; back = '#margot/jeux';
+      content = renderPersosListe();
+    }
+
   } else if (_margotTab === 'histoires') {
     const h = (_margotId && _margotId !== 'nouvelle') ? mgHistoire(_margotId) : null;
 
@@ -1107,7 +1167,7 @@ function renderMargotSpace() {
     content = renderMargotHome();
   }
 
-  const ongletActif = ['decision','gestion'].includes(_margotTab) ? 'jeux' : _margotTab;
+  const ongletActif = ['decision','gestion','personnages'].includes(_margotTab) ? 'jeux' : _margotTab;
   const nav = showNav ? `<div class="ch-nav">${MG_TABS.map(t =>
     `<button class="${t.id===ongletActif?'active':''}" onclick="setMargotTab('${t.id}')">
       <span class="ch-ni">${t.icon}</span>${t.label}
@@ -1122,6 +1182,7 @@ function renderMargotSpace() {
     <div style="padding:16px;max-width:800px;margin:0 auto;padding-bottom:${showNav?'90px':'30px'}">${content}</div>
     ${nav}`;
   if (_margotTab === 'gestion' && !_margotId) gsDemarrer();
+  if (document.getElementById('cp-apercu')) cpDemarrer();
 }
 
 // ── Accueil de l'espace ──
@@ -1178,6 +1239,8 @@ const MG_JEUX_SECTIONS = [
    desc:"Des histoires dont on est le personnage, où chaque rencontre demande une décision."},
   {id:'gestion',  icon:'🏭', titre:'Ma petite usine',
    desc:"Récolter, faire pousser, tracer des tapis roulants et transformer les ressources dans des ateliers — avec tes dessins."},
+  {id:'personnages', icon:'🧑‍🎨', titre:'Créateur de personnages',
+   desc:"Choisir le visage, les cheveux, les vêtements et les accessoires de tes personnages."},
 ];
 
 function renderJeuxMenu() {
@@ -1186,6 +1249,10 @@ function renderJeuxMenu() {
       const p = gsData().partie, nd = Object.keys(gsData().dessins).length;
       const txt = p ? `🪙 ${p.pieces} · objectif ${Math.min(p.obj + 1, GS_OBJECTIFS.length)}/${GS_OBJECTIFS.length}` : 'Nouvelle usine à construire';
       return txt + (nd ? ` · ${nd} dessin${nd > 1 ? 's' : ''}` : '');
+    }
+    if (id === 'personnages') {
+      const np = cpPersos().length;
+      return np ? `${np} personnage${np>1?'s':''}` : 'Rien pour le moment';
     }
     const n = mgJeux().length;
     const sc = mgJeux().reduce((s,j)=>s+mgScenes(j).length,0);
@@ -1992,6 +2059,588 @@ function renderGsDessins() {
     <div style="text-align:center;margin-top:18px">
       <button class="btn btn-primary" onclick="navigate('#margot/gestion')">🏭 Retour à l'usine</button>
     </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// MARGOT — CRÉATEUR DE PERSONNAGES
+// ═══════════════════════════════════════════════════════
+// Le personnage est un SVG de 300 × 610 dessiné par calques, de l'arrière vers l'avant.
+// Pour ajouter une coupe, un vêtement… : une entrée de plus dans la liste CP_… concernée.
+
+// ── Outils de dessin ──
+let _cpUid = 0;
+function cpHex(c, defaut) { return /^#[0-9a-f]{6}$/i.test(c || '') ? c : (defaut || '#888888'); }
+function cpMelange(c, vers, t) {
+  const p = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const a = p(cpHex(c)), b = p(vers);
+  return '#' + a.map((v,i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2,'0')).join('');
+}
+function cpOmbre(c, t)  { return cpMelange(c, '#1c1020', t === undefined ? .28 : t); }
+function cpClair(c, t)  { return cpMelange(c, '#ffffff', t === undefined ? .3 : t); }
+function cpMiroir(s)    { return `${s}<g transform="translate(300 0) scale(-1 1)">${s}</g>`; }
+function cpD(d)         { return `<path d="${d}"/>`; }
+// Plusieurs formes fusionnées sous un seul contour
+function cpForme(formes, col, ep) {
+  const f = [].concat(formes).join('');
+  return `<g fill="${cpOmbre(col,.42)}" stroke="${cpOmbre(col,.42)}" stroke-width="${ep || 3}" stroke-linejoin="round">${f}</g><g fill="${col}">${f}</g>`;
+}
+function cpTrait(d, col, ep, op) {
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${ep || 2}" stroke-linecap="round" stroke-linejoin="round"${op ? ` opacity="${op}"` : ''}/>`;
+}
+function cpRonds(pts) { return pts.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join(''); }
+
+// ── Silhouettes : demi-largeurs épaules / poitrine / taille / hanches ──
+const CP_CORPS = [
+  {id:'fine',    nom:'Fine',    e:46, c:35, t:28, h:37},
+  {id:'moyenne', nom:'Moyenne', e:52, c:41, t:34, h:41},
+  {id:'carree',  nom:'Carrée',  e:61, c:48, t:39, h:40},
+  {id:'ronde',   nom:'Ronde',   e:56, c:50, t:51, h:54},
+];
+function cpTorse(b, m, bas, enc, col) {
+  const l = 150, k = col || 16;
+  return `M${l-k} 197 C${l-b.e+6} 202 ${l-b.e-m} 206 ${l-b.e-m} 224 L${l-b.c-m} 248 C${l-b.c-m} 272 ${l-b.t-m} 280 ${l-b.t-m} 300 C${l-b.t-m} 322 ${l-b.h-m} 330 ${l-b.h-m} ${bas}` +
+    ` Q${l} ${bas+6} ${l+b.h+m} ${bas} C${l+b.h+m} 330 ${l+b.t+m} 322 ${l+b.t+m} 300 C${l+b.t+m} 280 ${l+b.c+m} 272 ${l+b.c+m} 248 L${l+b.e+m} 224 C${l+b.e+m} 206 ${l+b.e-6} 202 ${l+k} 197 Q${l} ${enc} ${l-k} 197Z`;
+}
+// Bras gauche (le droit est son miroir) : de 0 (épaule) à 1 (poignet)
+function cpBras(b, t, ep0, ep1) {
+  const ax = 150-b.e+9, ay = 221, dx = -21, dy = 128, n = Math.hypot(dx,dy), nx = -dy/n, ny = dx/n;
+  const q = [ax+dx*t, ay+dy*t];
+  const r = v => v.toFixed(1);
+  return `M${r(ax+nx*ep0)} ${r(ay+ny*ep0)} A${ep0} ${ep0} 0 0 1 ${r(ax-nx*ep0)} ${r(ay-ny*ep0)} L${r(q[0]-nx*ep1)} ${r(q[1]-ny*ep1)} L${r(q[0]+nx*ep1)} ${r(q[1]+ny*ep1)}Z`;
+}
+function cpAxeJambe(b) { return 150 - b.h*.52 - 1; }
+function cpJambe(b, m, larg, bas) {
+  const a = cpAxeJambe(b), h = 150-b.h-m;
+  return `M${h} 345 C${h-1} 410 ${a-larg-3} 470 ${a-larg} ${bas} L${a+larg} ${bas} C${a+larg+2} 470 148.5 425 148.5 366 L148.5 345Z`;
+}
+
+// ── Visage ──
+const CP_VISAGES = [
+  {id:'ovale',   nom:'Ovale',   d:'M104 108 C103 72 124 58 150 58 C176 58 197 72 196 108 C196 146 172 177 150 177 C128 177 104 146 104 108Z'},
+  {id:'rond',    nom:'Rond',    d:'M103 112 C102 74 124 58 150 58 C176 58 198 74 197 112 C197 152 176 174 150 174 C124 174 103 152 103 112Z'},
+  {id:'carre',   nom:'Carré',   d:'M104 108 C103 72 124 58 150 58 C176 58 197 72 196 108 C196 132 195 146 188 156 C179 169 164 176 150 176 C136 176 121 169 112 156 C105 146 104 132 104 108Z'},
+  {id:'coeur',   nom:'Cœur',    d:'M102 104 C102 70 124 58 150 58 C176 58 198 70 198 104 C198 138 168 178 150 180 C132 178 102 138 102 104Z'},
+  {id:'allonge', nom:'Allongé', d:'M106 108 C105 70 126 56 150 56 C174 56 195 70 194 108 C194 150 172 185 150 185 C128 185 106 150 106 108Z'},
+];
+
+// Œil gauche centré sur 0,0 ; coin externe à gauche. h = paupière haute, b = paupière basse, r = iris
+const CP_YEUX = [
+  {id:'ronds',    nom:'Ronds',     h:'M-11 2 C-11 -8 -6 -12 0 -12 C6 -12 11 -8 11 2',   b:'C10 9 5 11 0 11 C-5 11 -10 9 -11 2Z',  r:7.6, y:0},
+  {id:'amande',   nom:'Amande',    h:'M-13 0 C-9 -8 -3 -10 2 -9 C7 -8 11 -3 12 4',      b:'C7 8.5 -6 9 -13 0Z',                    r:7,   y:-.5},
+  {id:'grands',   nom:'Grands',    h:'M-13 3 C-13 -11 -7 -15 0 -15 C7 -15 12 -10 12 3', b:'C11 11 6 13 0 13 C-6 13 -12 11 -13 3Z', r:10,  y:0},
+  {id:'felins',   nom:'Félins',    h:'M-15 -6 C-8 -11 0 -11 5 -8 C9 -6 11 -2 12 2',     b:'C6 8 -7 8 -15 -6Z',                     r:6.8, y:-1},
+  {id:'tombants', nom:'Tombants',  h:'M-13 6 C-12 -4 -5 -10 2 -9 C8 -8 11 -4 11 1',     b:'C8 8 -5 10 -13 6Z',                     r:7,   y:0},
+  {id:'etires',   nom:'Étirés',    h:'M-14 -1 C-8 -8 5 -7.5 12 1.5',                    b:'C6 6 -8 6 -14 -1Z',                     r:5.6, y:-.5},
+  {id:'miclos',   nom:'Mi-clos',   h:'M-13 0 C-6 -4 6 -4 12 0',                         b:'C10 9 -9 9 -13 0Z',                     r:6.8, y:1},
+  {id:'rieurs',   nom:'Rieurs',    h:'M-12 4 C-8 -6 7 -6 11 4',                         b:null},
+];
+function cpOeil(o, col, cils) {
+  const noir = '#2b1d24';
+  let s = '';
+  if (o.b) {
+    const id = 'cpo' + (++_cpUid);
+    s += `<clipPath id="${id}"><path d="${o.h} ${o.b}"/></clipPath><path d="${o.h} ${o.b}" fill="#fff"/>
+      <g clip-path="url(#${id})"><circle cx="0" cy="${o.y}" r="${o.r}" fill="${cpOmbre(col,.45)}"/><circle cx="0" cy="${o.y+.6}" r="${o.r-1.3}" fill="${col}"/>
+      <ellipse cx="0" cy="${o.y+o.r*.5}" rx="${o.r*.62}" ry="${o.r*.38}" fill="${cpClair(col,.35)}" opacity=".7"/>
+      <circle cx="0" cy="${o.y}" r="${o.r*.46}" fill="#160f14"/><path d="${o.h}" fill="none" stroke="#5b4a63" stroke-width="7" opacity=".16"/></g>
+      <circle cx="${o.r*.34}" cy="${o.y-o.r*.36}" r="${o.r*.25}" fill="#fff"/>`;
+  }
+  if (o.b) s += `<path d="${o.h} ${o.b}" fill="none" stroke="${noir}" stroke-width="1.1" stroke-linejoin="round" opacity=".45"/>`;
+  s += cpTrait(o.h, noir, o.b ? 2.7 : 3);
+  if (cils) {
+    const [x,y] = o.h.slice(1).split(' ').map(Number);
+    s += cpTrait(`M${x} ${y} l-4.5 -3.5 M${x+2} ${y-4} l-3.6 -4.2 M${x+5.4} ${y-6.6} l-2 -4.4`, noir, 1.7);
+  }
+  return s;
+}
+
+const CP_SOURCILS = [
+  {id:'naturels', nom:'Naturels', d:'M-13 1 C-7 -5 3 -6 12 -2', ep:3.6},
+  {id:'fins',     nom:'Fins',     d:'M-13 1 C-7 -6 3 -7 12 -2', ep:2},
+  {id:'epais',    nom:'Épais',    d:'M-13 1 C-6 -4 3 -5 12 -1', ep:5.6},
+  {id:'droits',   nom:'Droits',   d:'M-13 -2 L12 -2',           ep:3.8},
+  {id:'arques',   nom:'Arqués',   d:'M-14 3 C-9 -7 -3 -8 12 0', ep:3},
+  {id:'fronces',  nom:'Froncés',  d:'M-13 -5 C-6 -6 4 -2 12 4', ep:4},
+  {id:'inquiets', nom:'Inquiets', d:'M-13 4 C-6 2 4 -3 12 -7',  ep:3.4},
+];
+
+// Nez et bouches, en coordonnées du personnage. c = peau
+const CP_NEZ = [
+  {id:'petit',     nom:'Petit',     f:c => cpTrait('M146 143 Q150 146.5 154 143', cpOmbre(c,.42), 2.4)},
+  {id:'droit',     nom:'Droit',     f:c => cpTrait('M147 122 L144 141 Q149 146 155 143', cpOmbre(c,.4), 2.3)},
+  {id:'rond',      nom:'Rond',      f:c => `<ellipse cx="150" cy="140" rx="8" ry="6.5" fill="${cpMelange(c,'#e2574c',.18)}"/>` + cpTrait('M141 141 Q141 146 145.5 145 Q150 148.5 154.5 145 Q159 146 159 141', cpOmbre(c,.4), 2.2)},
+  {id:'retrousse', nom:'Retroussé', f:c => cpTrait('M147 127 Q149 135 144 139 Q143 144 148 143 M152 143 Q157 144 156 139', cpOmbre(c,.4), 2.2)},
+  {id:'busque',    nom:'Busqué',    f:c => cpTrait('M147 116 Q139 128 142 142 Q147 149 156 144', cpOmbre(c,.4), 2.4)},
+  {id:'large',     nom:'Large',     f:c => `<path d="M145 126 Q142 137 138 140 Q138 147 145 145 Q150 149 155 145 Q162 147 162 140 Q158 137 155 126Z" fill="${cpOmbre(c,.09)}"/>` + cpTrait('M139 139 Q137 146 144 145 Q150 149.5 156 145 Q163 146 161 139', cpOmbre(c,.42), 2.3)},
+  {id:'pointu',    nom:'Pointu',    f:c => cpTrait('M149 120 L141 142 L152 144', cpOmbre(c,.4), 2.2)},
+];
+const CP_BOUCHES = [
+  {id:'sourire',  nom:'Sourire',      f:l => cpTrait('M138 156 Q150 167 162 156', cpOmbre(l,.35), 3)},
+  {id:'neutre',   nom:'Neutre',       f:l => `<path d="M141 158 Q146 154.5 150 156.5 Q154 154.5 159 158 Q150 165 141 158Z" fill="${l}"/>` + cpTrait('M140 158 Q150 160 160 158', cpOmbre(l,.45), 1.7)},
+  {id:'pulpeuse', nom:'Pulpeuse',     f:l => `<path d="M137 157 Q145 150 150 154 Q155 150 163 157 Q150 170 137 157Z" fill="${l}"/><path d="M146 162.5 Q150 164.5 154 162.5" stroke="${cpClair(l,.5)}" stroke-width="1.8" fill="none" stroke-linecap="round"/>` + cpTrait('M137 157 Q144 159 150 157.5 Q156 159 163 157', cpOmbre(l,.45), 1.7)},
+  {id:'dents',    nom:'Grand sourire',f:l => `<path d="M135 153 Q150 157 165 153 Q162 169 150 169 Q138 169 135 153Z" fill="#7c2f3a" stroke="${cpOmbre(l,.3)}" stroke-width="2.4" stroke-linejoin="round"/><path d="M138 155.2 Q150 158 162 155.2 L160.6 160 Q150 162.5 139.4 160Z" fill="#fff"/>`},
+  {id:'coin',     nom:'En coin',      f:l => cpTrait('M140 160 Q152 164 162 154', cpOmbre(l,.35), 3)},
+  {id:'moue',     nom:'Moue',         f:l => cpTrait('M141 162 Q150 154 159 162', cpOmbre(l,.35), 3)},
+  {id:'surprise', nom:'Surprise',     f:l => `<ellipse cx="150" cy="160" rx="5.5" ry="7" fill="#7c2f3a" stroke="${cpOmbre(l,.25)}" stroke-width="2.6"/>`},
+];
+
+const CP_DETAILS = [
+  {id:'joues',    nom:'Joues roses',         f:() => cpMiroir('<ellipse cx="119" cy="145" rx="10" ry="6" fill="#ee6a6a" opacity=".32"/>')},
+  {id:'taches',   nom:'Taches de rousseur',  f:c => `<g fill="${cpMelange(c,'#8a3f1d',.5)}">${cpMiroir(cpRonds([[118,139,1.5],[124,143,1.3],[130,139,1.4],[113,143,1.2],[121,148,1.2],[136,143,1.1]]))}</g>`},
+  {id:'grain',    nom:'Grain de beauté',     f:() => '<circle cx="167" cy="150" r="1.9" fill="#4a2a22"/>'},
+  {id:'cicatrice',nom:'Cicatrice',           f:c => cpTrait('M181 134 L172 152 M173.5 139 l7 4 M171 145 l7 4', cpMelange(c,'#b0413e',.5), 2)},
+  {id:'pansement',nom:'Pansement',           f:() => '<g transform="rotate(-10 150 134)"><rect x="137" y="129" width="26" height="9" rx="4.5" fill="#f0c9a0" stroke="#b98a5c" stroke-width="1.4"/><rect x="146" y="129.6" width="8" height="7.8" fill="#dfae7c"/></g>'},
+  {id:'cernes',   nom:'Cernes',              f:c => cpMiroir(cpTrait('M118 137 Q127 142 137 137', cpMelange(c,'#4b3a6b',.5), 2, .7))},
+];
+
+const CP_BARBES = [
+  {id:'aucune',     nom:'Aucune'},
+  {id:'naissante',  nom:'Naissante',  f:(h,v) => { const id = 'cpb' + (++_cpUid); return `<clipPath id="${id}"><path d="${v}"/></clipPath><path clip-path="url(#${id})" d="M96 128 L96 192 L204 192 L204 128 C190 146 172 149 150 149 C128 149 110 146 96 128Z" fill="${h}" opacity=".24"/>`; }},
+  {id:'moustache',  nom:'Moustache',  f:h => cpForme(cpD('M150 149 C143 146 134 149 130 155 C138 157 146 155 150 152 C154 155 162 157 170 155 C166 149 157 146 150 149Z'), h, 1.6)},
+  {id:'bouc',       nom:'Bouc',       f:h => cpForme(cpD('M142 168 Q150 165 158 168 Q159 182 150 187 Q141 182 142 168Z'), h, 1.6)},
+  {id:'courte',     nom:'Courte',     f:h => `<path fill-rule="evenodd" d="M104 122 C105 158 126 182 150 182 C174 182 195 158 196 122 C190 142 176 147 150 147 C124 147 110 142 104 122Z M134 157 Q150 148 166 157 Q150 174 134 157Z" fill="${h}" stroke="${cpOmbre(h,.42)}" stroke-width="1.5" stroke-linejoin="round"/>`},
+  {id:'longue',     nom:'Longue',     f:h => `<path fill-rule="evenodd" d="M104 122 C103 164 124 214 150 218 C176 214 197 164 196 122 C190 142 176 147 150 147 C124 147 110 142 104 122Z M134 157 Q150 148 166 157 Q150 174 134 157Z" fill="${h}" stroke="${cpOmbre(h,.42)}" stroke-width="1.5" stroke-linejoin="round"/>` + cpTrait('M136 182 Q140 198 147 206 M164 182 Q160 198 153 206', cpOmbre(h,.3), 1.8)},
+];
+
+// ── Cheveux : ar = derrière le corps, av = sur le crâne, dv = devant les épaules ──
+const CP_CRANE = 'M99 128 C90 78 111 43 150 43 C189 43 210 78 201 128 L196 122 C197 100 184 81 150 81 C116 81 103 100 104 122Z';
+const cpMeches = h => cpTrait('M124 58 C114 68 108 80 106 96 M176 58 C186 68 192 80 194 96 M150 48 L150 74', cpOmbre(h,.24), 1.8, .8);
+const cpCrane = h => cpForme(cpD(CP_CRANE), h) + cpMeches(h);
+const CP_BOUCLES = [[104,112,13],[101,93,14],[108,74,15],[122,60,15],[140,52,16],[160,52,16],[178,60,15],[192,74,15],[199,93,14],[196,112,13],[124,76,11],[142,70,12],[160,70,12],[177,76,11]];
+const cpFrisettes = (pts, h) => pts.map(([x,y,r]) => cpTrait(`M${x-r*.5} ${y+r*.1} A${r*.5} ${r*.5} 0 1 1 ${x+r*.3} ${y+r*.45}`, cpOmbre(h,.26), 1.7, .75)).join('');
+// Une lock = [départ x, départ y, x où elle tombe, y du bout]
+function cpLocks(l, c) {
+  return cpMiroir(l.map(([x0,y0,x,y]) => {
+    const d = `M${x0} ${y0} C${x+4} ${y0+4} ${x} ${y0+24} ${x} ${y0+48} L${x} ${y}`;
+    let anneaux = ''; for (let i = y0+58; i < y-4; i += 17) anneaux += `M${x-4} ${i} l8 3 `;
+    return cpTrait(d, cpOmbre(c,.42), 13) + cpTrait(d, c, 10.4) + cpTrait(anneaux || 'M0 0', cpOmbre(c,.28), 1.5, .8);
+  }).join(''));
+}
+const CP_COUPES = [
+  {id:'chauve',   nom:'Crâne rasé', nu:true},
+  {id:'rase',     nom:'Très court', av:h => `<path d="M102 116 C98 76 116 52 150 52 C184 52 202 76 198 116 C195 96 182 80 150 80 C118 80 105 96 102 116Z" fill="${h}" opacity=".72"/>`},
+  {id:'court',    nom:'Court',      av:cpCrane},
+  {id:'degrade',  nom:'Dégradé',    av:h => `<path d="M101 126 C95 90 104 66 118 58 L182 58 C196 66 205 90 199 126 L195 116 C194 96 186 84 150 82 C114 84 106 96 105 116Z" fill="${h}" opacity=".6"/>` + cpForme(cpD('M107 84 C100 52 126 32 158 34 C190 34 202 56 194 86 C186 76 172 74 150 76 C130 77 114 78 107 84Z'), h) + cpTrait('M122 66 C128 52 142 44 160 44 M140 68 C146 58 160 52 176 54', cpOmbre(h,.24), 1.8, .8)},
+  {id:'ebouriffe',nom:'Ébouriffé',  ar:h => cpForme(cpD('M104 120 L98 148 L112 142 L114 166 L128 156 L172 156 L186 166 L188 142 L202 148 L196 120Z'), cpOmbre(h,.14)), av:h => cpForme(cpD('M101 126 L88 118 L95 104 L82 88 L98 80 L92 56 L112 59 L118 36 L136 47 L152 26 L163 45 L186 34 L186 56 L208 58 L201 80 L217 92 L203 104 L211 120 L199 126 C197 100 184 81 150 81 C116 81 103 100 101 126Z'), h) + cpTrait('M118 60 L124 74 M150 46 L152 70 M182 60 L176 74', cpOmbre(h,.24), 1.8, .8)},
+  {id:'crete',    nom:'Crête',      av:h => `<path d="M102 118 C98 76 116 52 150 52 C184 52 202 76 198 118 C195 96 182 80 150 80 C118 80 105 96 102 118Z" fill="${h}" opacity=".4"/>` + cpForme(cpD('M130 84 L124 50 L132 52 L130 22 L143 34 L150 8 L158 34 L171 22 L168 52 L176 50 L170 84 Q150 76 130 84Z'), h)},
+  {id:'boucle',   nom:'Bouclé court', ar:h => cpForme(cpRonds([[108,132,13],[112,152,12],[192,132,13],[188,152,12],[128,164,12],[172,164,12]]), cpOmbre(h,.14)), av:h => cpForme(cpRonds(CP_BOUCLES), h) + cpFrisettes(CP_BOUCLES, h)},
+  {id:'afro',     nom:'Afro',       ar:h => cpForme(cpRonds([[150,92,70],[92,84,24],[208,84,24],[88,118,24],[212,118,24],[104,52,24],[196,52,24],[130,32,22],[170,32,22],[104,146,20],[196,146,20]]), h), av:h => `<path d="M104 116 C98 76 116 44 150 44 C184 44 202 76 196 116 C194 96 184 80 150 79 C116 80 106 96 104 116Z" fill="${h}"/>` + cpFrisettes([[110,58,13],[134,42,13],[160,40,13],[186,54,13],[98,86,12],[202,84,12],[122,68,11],[150,62,11],[178,70,11]], h)},
+  {id:'carre',    nom:'Carré',      ar:h => cpForme(cpD('M150 43 C104 43 88 82 90 124 C91 150 88 172 84 186 C100 194 118 194 126 188 L174 188 C182 194 200 194 216 186 C212 172 209 150 210 124 C212 82 196 43 150 43Z'), cpOmbre(h,.12)), av:cpCrane, dv:h => cpMiroir(cpForme(cpD('M99 98 C88 124 92 156 84 186 C94 192 104 192 110 187 C105 160 106 138 107 112Z'), h))},
+  {id:'milong',   nom:'Mi-long',    ar:h => cpForme(cpD('M150 43 C102 43 86 84 88 128 C89 168 80 200 80 226 C102 238 124 232 132 224 L168 224 C176 232 198 238 220 226 C220 200 211 168 212 128 C214 84 198 43 150 43Z'), cpOmbre(h,.12)), av:cpCrane, dv:h => cpMiroir(cpForme(cpD('M99 98 C86 132 94 176 80 226 C92 233 104 231 111 224 C104 186 106 144 107 112Z'), h) + cpTrait('M97 130 C97 164 95 196 93 220', cpOmbre(h,.24), 1.8, .8))},
+  {id:'long',     nom:'Long lisse', ar:h => cpForme(cpD('M150 43 C100 43 84 86 86 130 C86 200 76 270 78 334 C104 346 126 342 136 336 L164 336 C174 342 196 346 222 334 C224 270 214 200 214 130 C216 86 200 43 150 43Z'), cpOmbre(h,.12)), av:cpCrane, dv:h => cpMiroir(cpForme(cpD('M99 98 C84 140 92 210 82 316 C94 322 106 320 113 312 C108 240 104 160 107 112Z'), h) + cpTrait('M96 134 C95 190 95 250 93 306 M103 170 C104 220 105 260 105 300', cpOmbre(h,.24), 1.8, .8))},
+  {id:'ondule',   nom:'Long ondulé', ar:h => cpForme(cpD('M150 41 C100 41 82 84 84 126 C72 150 88 172 74 196 C64 222 84 240 70 266 C64 292 84 312 96 322 C112 330 128 326 136 318 L164 318 C172 326 188 330 204 322 C216 312 236 292 230 266 C216 240 236 222 226 196 C212 172 228 150 216 126 C218 84 200 41 150 41Z'), cpOmbre(h,.12)), av:cpCrane, dv:h => cpMiroir(cpForme(cpD('M99 98 C84 122 100 146 86 172 C74 198 96 216 82 244 C74 268 92 282 90 304 C106 304 116 288 110 268 C104 248 120 234 110 208 C102 186 116 170 108 146 C106 134 106 124 107 112Z'), h) + cpTrait('M98 132 C104 152 90 172 96 196 C104 218 90 238 96 266', cpOmbre(h,.24), 1.8, .8))},
+  {id:'frise',    nom:'Long frisé', ar:h => cpForme(cpRonds([[150,84,58],[98,72,22],[202,72,22],[86,100,22],[214,100,22],[80,130,23],[220,130,23],[76,162,24],[224,162,24],[74,196,24],[226,196,24],[78,230,23],[222,230,23],[92,256,21],[208,256,21],[116,210,34],[184,210,34],[118,250,22],[182,250,22],[122,40,20],[178,40,20],[150,34,20]]), cpOmbre(h,.1)), av:h => cpForme(cpRonds(CP_BOUCLES), h) + cpFrisettes(CP_BOUCLES, h), dv:h => { const p = [[98,132,13],[92,154,14],[96,178,14],[88,202,14],[95,226,13],[90,248,12]]; return cpMiroir(cpForme(cpRonds(p), h) + cpFrisettes(p, h)); }},
+  {id:'queue',    nom:'Queue de cheval', ar:h => cpForme(cpD('M168 40 C206 14 238 44 234 92 C230 142 246 178 226 226 C222 204 208 196 206 164 C204 124 206 88 176 62Z'), cpOmbre(h,.1)) + cpTrait('M192 44 C222 58 214 110 220 160', cpOmbre(h,.32), 1.8, .8), av:h => cpCrane(h) + `<rect x="164" y="40" width="20" height="10" rx="5" transform="rotate(32 174 45)" fill="${cpOmbre(h,.5)}"/>`},
+  {id:'chignon',  nom:'Chignon',    ar:h => cpForme(cpRonds([[150,30,24]]), h) + cpTrait('M136 32 A14 13 0 1 1 156 42 M143 34 A7 7 0 1 1 153 36', cpOmbre(h,.26), 1.9, .85), av:cpCrane},
+  {id:'macarons', nom:'Deux chignons', ar:h => cpMiroir(cpForme(cpRonds([[104,46,21]]), h) + cpTrait('M92 48 A12 11 0 1 1 109 56 M98 48 A6 6 0 1 1 107 50', cpOmbre(h,.26), 1.8, .85)), av:cpCrane},
+  {id:'couettes', nom:'Couettes',   ar:h => cpMiroir(cpForme(cpD('M100 84 C62 72 48 118 56 162 C60 192 52 214 64 238 C84 226 92 196 90 166 C88 140 94 116 104 106Z'), h) + cpTrait('M84 92 C66 118 74 160 72 210', cpOmbre(h,.24), 1.8, .8) + `<circle cx="99" cy="94" r="7" fill="${cpOmbre(h,.5)}"/>`), av:cpCrane},
+  {id:'tresses',  nom:'Deux tresses', ar:h => cpForme(cpD('M106 110 C102 150 112 180 126 186 L174 186 C188 180 198 150 194 110Z'), cpOmbre(h,.14)), av:cpCrane, dv:h => { let s=''; for (let i=0;i<8;i++) s += `<ellipse cx="${97-i*.6+(i%2?3:-3)}" cy="${142+i*17}" rx="${12-i*.45}" ry="11" transform="rotate(${i%2?28:-28} ${97-i*.6} ${142+i*17})"/>`; return cpMiroir(cpForme(cpD('M99 100 C92 118 90 130 90 142 L108 142 C106 130 106 120 107 112Z'), h) + cpForme(s, h) + Array.from({length:8},(_,i)=>cpTrait(`M${90-i*.6+(i%2?4:-1)} ${146+i*17} l12 ${i%2?-6:6}`, cpOmbre(h,.26), 1.6, .8)).join('') + `<rect x="86" y="268" width="14" height="7" rx="3.5" fill="${cpOmbre(h,.5)}"/>` + cpForme(cpD('M87 276 L99 276 L102 294 L93 299 L85 293Z'), h)); }},
+  {id:'locks',    nom:'Locks',      ar:h => cpLocks([[118,70,84,226],[112,72,95,250],[120,76,108,262],[128,80,121,258]], cpOmbre(h,.12)), av:cpCrane, dv:h => cpLocks([[112,74,92,196],[108,88,102,222]], h)},
+];
+const CP_FRANGES = [
+  {id:'aucune',  nom:'Dégagée'},
+  {id:'droite',  nom:'Droite',    d:['M103 118 C98 82 116 64 150 64 C184 64 202 82 197 118 L191 104 C178 106 164 107 150 107 C136 107 122 106 109 104Z'], t:'M130 78 L128 101 M150 74 L150 102 M170 78 L172 101'},
+  {id:'rideau',  nom:'Rideau',    d:['M151 60 C149 88 130 104 102 126 C95 92 112 56 151 60Z','M149 60 C151 88 170 104 198 126 C205 92 188 56 149 60Z'], t:'M144 72 C138 88 124 98 110 108 M156 72 C162 88 176 98 190 108'},
+  {id:'cote',    nom:'De côté',   d:['M180 58 C170 90 134 106 102 122 C94 84 122 48 180 58Z','M178 58 C190 74 196 94 198 122 C208 92 202 62 178 58Z'], t:'M166 68 C154 86 132 96 112 106 M150 64 C138 76 122 84 110 94'},
+  {id:'effilee', nom:'Effilée',   d:['M102 122 C97 82 116 62 150 62 C184 62 203 82 198 122 C197 110 194 102 189 96 C188 104 184 110 178 114 C179 106 177 100 173 95 C171 104 165 111 157 115 C159 107 158 101 155 95 C151 105 143 112 134 115 C137 107 137 101 135 96 C130 105 122 111 114 113 C116 107 116 103 115 99 C109 105 104 113 102 122Z'], t:'M136 72 C134 82 130 90 124 98 M158 70 C157 82 153 92 147 100 M178 76 C179 86 178 94 175 101'},
+  {id:'longue',  nom:'Longue mèche', d:['M176 56 C172 92 148 112 126 138 C118 150 108 154 101 150 C92 108 104 46 176 56Z','M174 56 C188 72 196 92 198 120 C208 90 200 60 174 56Z'], t:'M160 68 C152 92 130 112 114 136 M140 66 C126 84 114 104 108 126'},
+  {id:'meches',  nom:'Deux mèches', d:['M146 62 C134 72 118 92 116 128 C108 118 106 88 118 72Z','M154 62 C166 72 182 92 184 128 C192 118 194 88 182 72Z'], t:null},
+  {id:'bouclee', nom:'Bouclée',   ronds:[[112,96,11],[126,91,12],[142,88,12],[158,88,12],[174,91,12],[188,96,11],[120,78,12],[140,74,13],[160,74,13],[180,78,12]]},
+];
+
+// ── Vêtements ── b = silhouette, c = couleur, m = {motif, couleur du motif}
+function cpMotif(d, m) {
+  if (!m || m.motif === 'uni') return '';
+  const c = m.col;
+  if (m.motif === 'rayures' || m.motif === 'carreaux' || m.motif === 'pois') {
+    const id = 'cpm' + (++_cpUid);
+    let s = '';
+    if (m.motif === 'pois') { for (let y=206,i=0;y<440;y+=15,i++) for (let x=70+(i%2)*9;x<235;x+=18) s += `<circle cx="${x}" cy="${y}" r="3.2"/>`; }
+    else for (let y=212;y<440;y+=18) s += `<rect x="60" y="${y}" width="180" height="7"/>`;
+    if (m.motif === 'carreaux') for (let x=65;x<240;x+=18) s += `<rect x="${x}" y="190" width="7" height="260" opacity=".55"/>`;
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})" fill="${c}"${m.motif==='carreaux'?' opacity=".7"':''}>${s}</g>`;
+  }
+  if (m.motif === 'coeur')  return `<path d="M150 279 C128 264 132 246 142 246 C147 246 150 250 150 253 C150 250 153 246 158 246 C168 246 172 264 150 279Z" fill="${c}"/>`;
+  if (m.motif === 'etoile') return `<path d="M150 242 L155 256 L170 256.5 L158 265.5 L162.5 280 L150 271.5 L137.5 280 L142 265.5 L130 256.5 L145 256Z" fill="${c}"/>`;
+  if (m.motif === 'eclair') return `<path d="M155 240 L138 264 L149 264 L144 284 L163 258 L152 258Z" fill="${c}"/>`;
+  return '';
+}
+const CP_MOTIFS = [
+  {id:'uni', nom:'Uni'}, {id:'rayures', nom:'Rayures'}, {id:'carreaux', nom:'Carreaux'}, {id:'pois', nom:'Pois'},
+  {id:'coeur', nom:'Cœur'}, {id:'etoile', nom:'Étoile'}, {id:'eclair', nom:'Éclair'},
+];
+const cpPlis = (b,c) => cpTrait(`M${150-b.c+3} 252 q6 8 4 18 M${150+b.c-3} 252 q-6 8 -4 18 M${150-b.t+4} 318 q10 4 16 12`, cpOmbre(c,.2), 1.8, .8);
+function cpHaut(b, c, m, o) {
+  const d = cpTorse(b, o.m || 2, o.bas || 354, o.enc || 212, o.col);
+  return cpForme(cpD(d), c) + cpMotif(d, m) + cpPlis(b, c);
+}
+const cpManches = (b, c, t, e0, e1) => cpMiroir(cpForme(cpD(cpBras(b, t, e0, e1)), c));
+const cpPoignets = (b, c) => cpMiroir(`<path d="${cpBras(b,1.02,0,12.5)}" fill="none"/>` + cpTrait(`M${150-b.e-23} 339 l20 3.5`, cpOmbre(c,.3), 2));
+const CP_HAUTS = [
+  {id:'tshirt',   nom:'T-shirt',      bras:(b,c)=>cpManches(b,c,.4,15,15.5), f:(b,c,m)=>cpHaut(b,c,m,{enc:214}) + cpTrait('M134 198 Q150 216 166 198', cpOmbre(c,.3), 2.4)},
+  {id:'debardeur',nom:'Débardeur',    f:(b,c,m)=>{ const d=`M128 201 L${150-b.c-1} 250 C${150-b.c-1} 272 ${150-b.t-2} 280 ${150-b.t-2} 300 C${150-b.t-2} 322 ${150-b.h-2} 330 ${150-b.h-2} 352 Q150 358 ${150+b.h+2} 352 C${150+b.h+2} 330 ${150+b.t+2} 322 ${150+b.t+2} 300 C${150+b.t+2} 280 ${150+b.c+1} 272 ${150+b.c+1} 250 L172 201 L163 201 Q162 230 150 230 Q138 230 137 201Z`; return cpForme(cpD(d),c)+cpMotif(d,m)+cpPlis(b,c); }},
+  {id:'chemise',  nom:'Chemise',      bras:(b,c)=>cpManches(b,c,1,15,13)+cpPoignets(b,c), f:(b,c,m)=>cpHaut(b,c,m,{enc:222}) + cpTrait('M150 214 L150 354', cpOmbre(c,.3), 1.8) + [232,256,280,304,328].map(y=>`<circle cx="154" cy="${y}" r="2" fill="${cpOmbre(c,.45)}"/>`).join('') + cpForme(cpD('M134 194 L150 214 L138 224 L126 200Z M166 194 L150 214 L162 224 L174 200Z'), cpClair(c,.15), 2)},
+  {id:'polo',     nom:'Polo',         bras:(b,c)=>cpManches(b,c,.42,15,15), f:(b,c,m)=>cpHaut(b,c,m,{enc:220}) + cpTrait('M150 214 L150 244', cpOmbre(c,.3), 1.8) + `<circle cx="154" cy="226" r="1.9" fill="${cpOmbre(c,.45)}"/><circle cx="154" cy="237" r="1.9" fill="${cpOmbre(c,.45)}"/>` + cpForme(cpD('M134 194 L150 214 L138 222 L127 200Z M166 194 L150 214 L162 222 L173 200Z'), cpClair(c,.15), 2)},
+  {id:'pull',     nom:'Pull',         bras:(b,c)=>cpManches(b,c,1,16,14.5)+cpPoignets(b,c), f:(b,c,m)=>cpHaut(b,c,m,{m:5,bas:358,enc:211}) + cpTrait('M134 198 Q150 214 166 198', cpOmbre(c,.3), 4.5) + cpTrait(`M${150-b.h-3} 346 Q150 353 ${150+b.h+3} 346`, cpOmbre(c,.3), 2)},
+  {id:'roule',    nom:'Col roulé',    bras:(b,c)=>cpManches(b,c,1,15,13)+cpPoignets(b,c), f:(b,c,m)=>cpHaut(b,c,m,{m:3,enc:206}) + cpForme(cpD('M133 180 Q150 188 167 180 L169 203 Q150 213 131 203Z'), c) + cpTrait('M133 188 Q150 196 167 188', cpOmbre(c,.25), 1.6)},
+  {id:'sweat',    nom:'Sweat à capuche', ar:(b,c)=>cpForme(cpD('M112 208 C104 176 122 164 150 164 C178 164 196 176 188 208Z'), cpOmbre(c,.18)), bras:(b,c)=>cpManches(b,c,1,17,15)+cpPoignets(b,c), f:(b,c,m)=>cpHaut(b,c,m,{m:6,bas:360,enc:218}) + cpForme(cpD('M133 190 C120 194 113 204 118 212 C128 222 142 224 150 228 C158 224 172 222 182 212 C187 204 180 194 167 190 C166 204 158 212 150 216 C142 212 134 204 133 190Z'), c, 2.4) + cpTrait('M141 220 L140 246 M159 220 L160 246', cpClair(c,.6), 2.6) + cpForme(cpD(`M${150-b.t+6} 344 L${150-b.t+12} 312 L${150+b.t-12} 312 L${150+b.t-6} 344Z`), cpOmbre(c,.07), 2)},
+  {id:'court',    nom:'Haut court',   bras:(b,c)=>cpManches(b,c,.3,15,16), f:(b,c,m)=>{ const w=(b.c+b.t)/2+3, d=`M128 201 C${150-b.e+4} 203 ${150-b.e-2} 208 ${150-b.e-2} 224 L${150-b.c-2} 248 C${150-b.c-2} 266 ${150-w} 276 ${150-w} 292 Q150 298 ${150+w} 292 C${150+w} 276 ${150+b.c+2} 266 ${150+b.c+2} 248 L${150+b.e+2} 224 C${150+b.e+2} 208 ${150+b.e-4} 203 172 201 Q150 232 128 201Z`; return cpForme(cpD(d),c)+cpMotif(d,m); }},
+  {id:'robe',     nom:'Robe',         robe:true, bras:(b,c)=>cpManches(b,c,.3,15,16), f:(b,c,m)=>{ const d=`M130 199 C${150-b.e+4} 203 ${150-b.e-2} 208 ${150-b.e-2} 224 L${150-b.c-2} 248 C${150-b.c-2} 272 ${150-b.t-2} 280 ${150-b.t-2} 300 C${150-b.t-6} 330 ${150-b.h-18} 390 ${150-b.h-24} 440 Q150 454 ${150+b.h+24} 440 C${150+b.h+18} 390 ${150+b.t+6} 330 ${150+b.t+2} 300 C${150+b.t+2} 280 ${150+b.c+2} 272 ${150+b.c+2} 248 L${150+b.e+2} 224 C${150+b.e+2} 208 ${150+b.e-4} 203 170 199 Q150 226 130 199Z`; return cpForme(cpD(d),c)+cpMotif(d,m)+cpTrait(`M${150-b.t-1} 302 Q150 309 ${150+b.t+1} 302`, cpOmbre(c,.35), 4)+cpTrait('M128 330 Q122 384 116 438 M150 334 L150 444 M172 330 Q178 384 184 438', cpOmbre(c,.2), 1.8, .8); }},
+];
+// Vestes ouvertes : on voit le haut au milieu
+const cpPan = (b, m, bas, ouv) => `M134 195 C${150-b.e+5} 200 ${150-b.e-m} 205 ${150-b.e-m} 224 L${150-b.c-m} 248 C${150-b.c-m} 272 ${150-b.t-m} 280 ${150-b.t-m} 300 C${150-b.t-m} 322 ${150-b.h-m} 330 ${150-b.h-m} ${bas} L${150-ouv} ${bas+3} L${150-ouv+2} 262 Q142 226 134 195Z`;
+const CP_VESTES = [
+  {id:'aucune',  nom:'Aucune'},
+  {id:'blouson', nom:'Blouson',     bras:(b,c)=>cpManches(b,c,1,18,15.5)+cpPoignets(b,c), f:(b,c)=>cpMiroir(cpForme(cpD(cpPan(b,7,350,13)),c)+cpTrait(`M${150-b.h-6} 338 L137 341`,cpOmbre(c,.32),2)+cpTrait(`M${150-b.t+2} 312 l12 -14`,cpOmbre(c,.32),2.4)+cpForme(cpD('M136 188 L126 194 L130 212 L143 222Z'),cpClair(c,.12),2))},
+  {id:'teddy',   nom:'Teddy',       bras:(b,c)=>cpManches(b,'#f3eee2',1,18,15.5)+cpMiroir(cpTrait(`M${150-b.e-25} 337 l22 4`,c,6)), f:(b,c)=>cpMiroir(cpForme(cpD(cpPan(b,7,352,13)),c)+cpTrait(`M${150-b.h-5} 344 L138 347`,'#f3eee2',3)+cpRonds([[131,250,2.6],[130,282,2.6],[130,314,2.6]]).replace(/<circle/g,'<circle fill="#f3eee2"')+cpForme(cpD('M136 188 L127 195 L132 212 L143 222Z'),'#f3eee2',2))},
+  {id:'blazer',  nom:'Blazer',      bras:(b,c)=>cpManches(b,c,1,17,14), f:(b,c)=>cpMiroir(cpForme(cpD(cpPan(b,6,374,8)),c)+cpForme(cpD('M135 192 L124 200 L122 226 L130 228 L128 236 L145 268 Q142 226 135 192Z'),cpOmbre(c,.12),2)+cpTrait(`M${150-b.t+1} 326 l17 2`,cpOmbre(c,.35),2.4))},
+  {id:'gilet',   nom:'Gilet long',  bras:(b,c)=>cpManches(b,c,1,17,15)+cpPoignets(b,c), f:(b,c)=>cpMiroir(cpForme(cpD(cpPan(b,6,412,17)),c)+cpTrait('M136 200 Q139 232 131 264 L131 408',cpOmbre(c,.28),2)+cpTrait(`M${150-b.t-1} 348 l14 0`,cpOmbre(c,.32),2.4))},
+];
+const cpCeinture = (b, c, m) => `M${150-b.h-m+3} 334 L${150+b.h+m-3} 334 L${150+b.h+m} 350 L${150+b.h+m} 368 L150 372 L${150-b.h-m} 368 L${150-b.h-m} 350Z`;
+const cpPantalon = (b, c, m, larg, bas) => cpForme([cpD(cpCeinture(b,c,m)), cpMiroir(cpD(cpJambe(b,m,larg,bas)))], c);
+const CP_BAS = [
+  {id:'jean',      nom:'Jean',        f:(b,c)=>cpPantalon(b,c,2,14,562)+cpMiroir(cpTrait(`M${cpAxeJambe(b)-14} 552 L${cpAxeJambe(b)+14} 552`,cpClair(c,.3),3)+cpTrait(`M${150-b.h+1} 372 q12 -2 14 -12`,cpOmbre(c,.32),2))+cpTrait('M150 356 L150 378',cpOmbre(c,.35),2)},
+  {id:'slim',      nom:'Slim',        f:(b,c)=>cpPantalon(b,c,1,11,562)+cpMiroir(cpTrait(`M${cpAxeJambe(b)-8} 462 q8 4 16 0`,cpOmbre(c,.25),1.8))},
+  {id:'large',     nom:'Large',       f:(b,c)=>cpPantalon(b,c,4,21,572)+cpMiroir(cpTrait(`M${cpAxeJambe(b)-2} 384 L${cpAxeJambe(b)-1} 566`,cpOmbre(c,.24),1.8))},
+  {id:'jogging',   nom:'Jogging',     f:(b,c)=>cpPantalon(b,c,4,16,552)+cpMiroir(cpForme(cpD(`M${cpAxeJambe(b)-12} 546 h24 l-1 14 h-22Z`),cpOmbre(c,.14),2)+cpTrait(`M${150-b.h-1} 372 C${150-b.h-1} 420 ${cpAxeJambe(b)-15} 480 ${cpAxeJambe(b)-13} 542`,cpClair(c,.65),3))},
+  {id:'short',     nom:'Short',       f:(b,c)=>cpForme([cpD(cpCeinture(b,c,3)),cpMiroir(cpD(`M${150-b.h-3} 345 L${150-b.h-7} 428 L145 432 L148.5 366 L148.5 345Z`))],c)+cpMiroir(cpTrait(`M${150-b.h-5} 420 L145 424`,cpOmbre(c,.28),1.8))},
+  {id:'jupe',      nom:'Jupe courte', f:(b,c)=>cpForme(cpD(`M${150-b.t-5} 330 L${150+b.t+5} 330 L${150+b.h+20} 424 Q150 436 ${150-b.h-20} 424Z`),c)+cpTrait('M134 350 L126 426 M150 352 L150 430 M166 350 L174 426',cpOmbre(c,.25),1.8)},
+  {id:'jupelongue',nom:'Jupe longue', f:(b,c)=>cpForme(cpD(`M${150-b.t-5} 330 L${150+b.t+5} 330 C${150+b.h+12} 380 ${150+b.h+20} 460 ${150+b.h+24} 534 Q150 548 ${150-b.h-24} 534 C${150-b.h-20} 460 ${150-b.h-12} 380 ${150-b.t-5} 330Z`),c)+cpTrait('M134 352 Q124 450 122 536 M150 354 L150 541 M166 352 Q176 450 178 536',cpOmbre(c,.25),1.8)},
+];
+function cpPied(a, y, l) { return `M${a-l} ${y} L${a+l} ${y} C${a+l+1} 574 ${a+l+2} 582 ${a+l+1} 590 L${a-l-7} 590 C${a-l-7} 580 ${a-l-2} 574 ${a-l} ${y}Z`; }
+const CP_CHAUSSURES = [
+  {id:'baskets',    nom:'Baskets',    f:(a,c)=>cpForme(cpD(cpPied(a,556,12)),c)+`<path d="M${a-20} 584 L${a+14} 584 L${a+14} 592 L${a-20} 592Z" fill="#fff" stroke="#8b8b93" stroke-width="1.6" stroke-linejoin="round"/>`+cpTrait(`M${a-7} 566 l12 2 M${a-8} 573 l12 2`,'#ffffff',2.2)},
+  {id:'montantes',  nom:'Montantes',  f:(a,c)=>cpForme(cpD(cpPied(a,536,13)),c)+`<path d="M${a-21} 584 L${a+15} 584 L${a+15} 592 L${a-21} 592Z" fill="#fff" stroke="#8b8b93" stroke-width="1.6" stroke-linejoin="round"/>`+cpTrait(`M${a-7} 546 l13 2 M${a-7} 555 l13 2 M${a-7} 564 l13 2 M${a-8} 573 l13 2`,'#ffffff',2.2)},
+  {id:'bottines',   nom:'Bottines',   f:(a,c)=>cpForme(cpD(cpPied(a,538,13)),c)+`<path d="M${a-21} 586 L${a+15} 586 L${a+15} 592 L${a-21} 592Z" fill="${cpOmbre(c,.55)}"/>`+cpTrait(`M${a-12} 546 h24`,cpOmbre(c,.32),2)},
+  {id:'bottes',     nom:'Bottes hautes', f:(a,c)=>cpForme(cpD(cpPied(a,466,15)),c)+`<path d="M${a-23} 586 L${a+17} 586 L${a+17} 592 L${a-23} 592Z" fill="${cpOmbre(c,.55)}"/>`+cpTrait(`M${a-14} 476 h28 M${a-13} 556 q12 6 25 0`,cpOmbre(c,.3),2)},
+  {id:'ballerines', nom:'Ballerines', f:(a,c)=>cpForme(cpD(`M${a-13} 572 Q${a-2} 584 ${a+11} 572 C${a+13} 580 ${a+13} 586 ${a+12} 591 L${a-19} 591 C${a-19} 583 ${a-16} 577 ${a-13} 572Z`),c)},
+  {id:'pieds',      nom:'Pieds nus',  f:()=>''},
+];
+
+// ── Accessoires ──
+const CP_LUNETTES = [
+  {id:'aucune', nom:'Aucune'},
+  {id:'rondes', nom:'Rondes',     f:c=>cpMiroir(`<circle cx="128" cy="122" r="16.5" fill="#fff" fill-opacity=".16" stroke="${c}" stroke-width="3"/>`+cpTrait('M111 120 L103 117',c,3))+cpTrait('M144 120 Q150 115 156 120',c,3)},
+  {id:'carrees',nom:'Carrées',    f:c=>cpMiroir(`<rect x="110" y="109" width="34" height="26" rx="6" fill="#fff" fill-opacity=".16" stroke="${c}" stroke-width="3.4"/>`+cpTrait('M110 117 L103 115',c,3))+cpTrait('M144 118 Q150 114 156 118',c,3)},
+  {id:'chat',   nom:'Œil de chat',f:c=>cpMiroir(`<path d="M106 106 C120 108 134 108 144 113 C146 128 138 135 127 135 C115 135 111 124 106 106Z" fill="#fff" fill-opacity=".16" stroke="${c}" stroke-width="3.4" stroke-linejoin="round"/>`)+cpTrait('M144 117 Q150 113 156 117',c,3)},
+  {id:'soleil', nom:'Soleil',     f:c=>cpMiroir(`<path d="M108 110 L146 110 C147 128 140 137 128 137 C115 137 109 126 108 110Z" fill="#231d28" fill-opacity=".9" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`+cpTrait('M116 117 L124 129',"#ffffff",2.6,.4)+cpTrait('M108 114 L102 113',c,3))+cpTrait('M146 113 L154 113',c,3.4)},
+];
+// coupe:y = tout ce qui dépasse des cheveux au-dessus de cette ligne est caché par le chapeau
+const CP_TETES = [
+  {id:'rien',      nom:'Rien'},
+  {id:'casquette', nom:'Casquette',  coupe:88, f:c=>cpForme(cpD('M94 94 C90 54 116 34 150 34 C184 34 210 54 206 94 C186 84 114 84 94 94Z'),c)+cpTrait('M150 35 L150 86 M122 42 C116 56 114 72 115 87 M178 42 C184 56 186 72 185 87',cpOmbre(c,.25),1.8)+cpForme(cpD('M92 92 C112 80 188 80 208 92 C214 100 206 104 198 102 C172 95 128 95 102 102 C94 104 86 100 92 92Z'),cpOmbre(c,.14))+`<circle cx="150" cy="35" r="4" fill="${cpOmbre(c,.35)}"/>`},
+  {id:'bonnet',    nom:'Bonnet',     coupe:90, f:c=>cpForme(cpD('M95 92 C88 48 116 26 150 26 C184 26 212 48 205 92Z'),c)+cpTrait('M126 34 C116 48 112 64 112 76 M150 28 L150 76 M174 34 C184 48 188 64 188 76',cpOmbre(c,.22),2)+cpForme('<rect x="90" y="76" width="120" height="23" rx="10"/>',cpClair(c,.16))+cpTrait('M108 80 v15 M124 79 v17 M140 79 v17 M156 79 v17 M172 79 v17 M190 80 v15',cpOmbre(c,.22),1.8)+cpForme(cpRonds([[150,22,13]]),cpClair(c,.35),2.4)},
+  {id:'chapeau',   nom:'Chapeau',    coupe:84, f:c=>cpForme(cpD('M105 84 C104 46 118 24 134 26 Q150 34 166 26 C182 24 196 46 195 84Z'),c)+`<path d="M105 70 Q150 80 195 70 L195 86 L105 86Z" fill="${cpOmbre(c,.5)}"/>`+cpForme('<ellipse cx="150" cy="87" rx="82" ry="12"/>',c)+`<path d="M106 83 Q150 92 194 83 L194 79 Q150 88 106 79Z" fill="${cpOmbre(c,.5)}"/>`},
+  {id:'serre',     nom:'Serre-tête', f:c=>cpTrait('M99 104 C98 68 118 52 150 52 C182 52 202 68 201 104',cpOmbre(c,.42),11)+cpTrait('M99 104 C98 68 118 52 150 52 C182 52 202 68 201 104',c,8)},
+  {id:'noeud',     nom:'Nœud',       f:c=>`<g transform="rotate(18 184 56)">${cpForme(cpD('M184 56 C170 40 158 40 158 56 C158 72 170 72 184 56 C198 72 210 72 210 56 C210 40 198 40 184 56Z'),c)}${cpForme('<rect x="178" y="49" width="12" height="14" rx="4"/>',cpOmbre(c,.12),2)}</g>`},
+  {id:'fleur',     nom:'Fleur',      f:c=>cpForme(cpRonds([[190,62,8],[203,70,8],[199,85,8],[183,85,8],[177,71,8]]),c,2.4)+'<circle cx="190" cy="75" r="6.5" fill="#f6c945" stroke="#a87b16" stroke-width="1.5"/>'},
+  {id:'casque',    nom:'Casque audio', f:c=>cpTrait('M95 116 C88 62 112 38 150 38 C188 38 212 62 205 116',cpOmbre(c,.42),12)+cpTrait('M95 116 C88 62 112 38 150 38 C188 38 212 62 205 116',c,8.5)+cpMiroir(cpForme('<rect x="82" y="104" width="22" height="38" rx="10"/>',c)+`<rect x="98" y="107" width="9" height="32" rx="4.5" fill="${cpOmbre(c,.55)}"/>`)},
+  {id:'casquemicro', nom:'Casque micro', f:c=>CP_TETES.find(t=>t.id==='casque').f(c)+cpTrait('M94 138 C96 164 114 172 132 167',cpOmbre(c,.55),3.4)+`<ellipse cx="135" cy="166" rx="6" ry="4.5" fill="${cpOmbre(c,.55)}"/>`},
+];
+const CP_OREILLES = [
+  {id:'aucune',   nom:'Aucune'},
+  {id:'puces',    nom:'Puces',     f:c=>cpMiroir(`<circle cx="101" cy="134" r="3.2" fill="${c}" stroke="${cpOmbre(c,.4)}" stroke-width="1"/>`)},
+  {id:'anneaux',  nom:'Anneaux',   f:c=>cpMiroir(`<circle cx="100" cy="144" r="9" fill="none" stroke="${cpOmbre(c,.4)}" stroke-width="4"/><circle cx="100" cy="144" r="9" fill="none" stroke="${c}" stroke-width="2.4"/>`)},
+  {id:'pendantes',nom:'Pendantes', f:c=>cpMiroir(cpTrait('M100 134 L100 146',cpOmbre(c,.2),1.8)+cpForme(cpD('M100 145 C94 154 94 161 100 161 C106 161 106 154 100 145Z'),c,1.8))},
+];
+const CP_COUS = [
+  {id:'rien',     nom:'Rien'},
+  {id:'collier',  nom:'Collier',      f:c=>cpTrait('M133 197 Q150 232 167 197',cpOmbre(c,.25),2.2)+cpForme(cpRonds([[150,216,5]]),c,1.8)},
+  {id:'ras',      nom:'Ras-du-cou',   f:c=>cpTrait('M136.5 186 Q150 193 163.5 186',c,5.5)},
+  {id:'medaille', nom:'Médaille',     f:c=>cpTrait('M130 200 L150 262 L170 200','#3f6fb5',5)+cpForme(cpRonds([[150,270,12]]),c,2.4)+cpTrait('M145 270 l4 4 l7 -8',cpOmbre(c,.4),2.2)},
+  {id:'echarpe',  nom:'Écharpe',      f:c=>cpForme([cpD('M122 190 C126 180 174 180 178 190 C184 206 172 216 150 216 C128 216 116 206 122 190Z'),cpD('M160 206 L182 206 L188 288 L164 290Z')],c)+cpTrait('M128 196 Q150 208 172 196 M165 278 l22 -1.5 M164 270 l22 -1.5',cpOmbre(c,.25),2)},
+  {id:'cravate',  nom:'Cravate',      f:c=>cpForme([cpD('M143 208 L157 208 L154 221 L146 221Z'),cpD('M146 221 L154 221 L161 296 L150 310 L139 296Z')],c,2.4)},
+];
+
+// ── Assemblage ──
+const CP_DEFAUT = {
+  corps:'moyenne', peau:'#e8b48c', visage:'ovale',
+  coupe:'court', frange:'cote', cheveux:'#5a3825',
+  yeux:'amande', iris:'#6b4a2f', cils:'non', sourcils:'naturels',
+  nez:'petit', bouche:'sourire', levres:'#c9706a', details:[], barbe:'aucune',
+  haut:'tshirt', hautCol:'#4a7c59', motif:'uni', motifCol:'#ffffff', veste:'aucune', vesteCol:'#2f3e5c',
+  bas:'jean', basCol:'#3f5878', chaussures:'baskets', chaussuresCol:'#c94f4f',
+  lunettes:'aucune', lunettesCol:'#2b2430', tete:'rien', teteCol:'#c94f4f', oreilles:'aucune', cou:'rien', bijouxCol:'#e3b341',
+};
+const CP_VUES = {tout:'0 0 300 610', visage:'52 4 196 212', buste:'34 150 232 236', bas:'46 316 208 290', haut:'22 0 256 300', yeux:'98 84 104 60', nez:'108 110 84 68', pieds:'86 450 128 150'};
+const cpPar = (liste, id) => liste.find(o => o.id === id) || liste[0];
+
+function cpSvg(perso, vue, titre) {
+  const p = Object.assign({}, CP_DEFAUT, perso || {});
+  Object.keys(CP_DEFAUT).forEach(k => { if (/^#/.test(CP_DEFAUT[k])) p[k] = cpHex(p[k], CP_DEFAUT[k]); });
+  const b = cpPar(CP_CORPS, p.corps), v = cpPar(CP_VISAGES, p.visage), co = cpPar(CP_COUPES, p.coupe), fr = cpPar(CP_FRANGES, p.frange);
+  const haut = cpPar(CP_HAUTS, p.haut), veste = cpPar(CP_VESTES, p.veste), tete = cpPar(CP_TETES, p.tete);
+  const pc = p.peau, h = p.cheveux, a = cpAxeJambe(b), o = cpPar(CP_YEUX, p.yeux), so = cpPar(CP_SOURCILS, p.sourcils);
+  const opt = (x, ...args) => x ? x(...args) : '';
+
+  // Sous un chapeau, les cheveux qui dépassent en haut sont masqués
+  let masque = x => x;
+  let defs = '';
+  if (tete.coupe) {
+    const id = 'cpc' + (++_cpUid);
+    defs = `<clipPath id="${id}"><path d="M96 ${tete.coupe} L204 ${tete.coupe} C236 ${tete.coupe+2} 262 ${tete.coupe+22} 272 ${tete.coupe+62} L300 610 L0 610 L28 ${tete.coupe+62} C38 ${tete.coupe+22} 64 ${tete.coupe+2} 96 ${tete.coupe}Z"/></clipPath>`;
+    masque = x => x ? `<g clip-path="url(#${id})">${x}</g>` : '';
+  }
+  const frange = co.nu || p.frange === 'aucune' ? '' :
+    fr.ronds ? cpForme(cpRonds(fr.ronds), h, 2.6) + cpFrisettes(fr.ronds, h)
+             : cpForme(opt(fr.d && (() => fr.d.map(cpD).join(''))), h, 2.6) + (fr.t ? cpTrait(fr.t, cpOmbre(h,.24), 1.8, .8) : '');
+
+  const jambes = cpForme(cpMiroir(cpD(cpJambe(b,0,9,566)) + cpD(cpPied(a,556,9))), pc);
+  const bras = cpMiroir(cpForme([cpD(cpBras(b,1.02,12,9)), `<ellipse cx="${150-b.e-14}" cy="361" rx="9.5" ry="13.5"/><ellipse cx="${150-b.e-6}" cy="358" rx="4" ry="8" transform="rotate(-18 ${150-b.e-6} 358)"/>`], pc));
+  const corps = cpForme(cpD(cpTorse(b,0,336,197)), pc);
+  const cou = cpForme(cpD('M136 160 L136 192 Q136 200 126 203 L174 203 Q164 200 164 192 L164 160Z'), pc) + `<path d="M131 198 L169 198 L174 206 L126 206Z" fill="${pc}"/><path d="M137.5 168 L162.5 168 L162.5 182 Q150 192 137.5 178Z" fill="${cpOmbre(pc,.2)}"/>`;
+  const oeil = cpOeil(o, p.iris, p.cils === 'oui');
+  const oeilD = cpOeil(o, p.iris, p.cils === 'oui');
+  const sourcil = cpTrait(so.d, cpOmbre(h,.32), so.ep);
+  const vestePort = p.veste !== 'aucune';
+
+  return `<svg viewBox="${CP_VUES[vue] || CP_VUES.tout}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escHtml(titre || 'Personnage')}">${defs}
+    ${masque(opt(co.ar, h))}
+    ${opt(haut.ar, b, p.hautCol)}
+    ${jambes}${cpMiroir(cpPar(CP_CHAUSSURES, p.chaussures).f(a, p.chaussuresCol))}
+    ${haut.robe ? '' : cpPar(CP_BAS, p.bas).f(b, p.basCol)}
+    ${bras}${opt(haut.bras, b, p.hautCol)}${opt(veste.bras, b, p.vesteCol)}
+    ${corps}${cou}
+    ${haut.f(b, p.hautCol, {motif:p.motif, col:p.motifCol})}
+    ${opt(cpPar(CP_COUS, p.cou).f, p.bijouxCol)}
+    ${vestePort ? veste.f(b, p.vesteCol) : ''}
+    ${cpMiroir(cpForme('<ellipse cx="102" cy="123" rx="7.5" ry="11.5"/>', pc) + cpTrait('M99 118 Q104 122 100 129', cpOmbre(pc,.3), 1.7))}
+    ${cpForme(cpD(v.d), pc)}
+    ${CP_DETAILS.filter(d => (p.details || []).includes(d.id)).map(d => d.f(pc)).join('')}
+    ${opt(cpPar(CP_BARBES, p.barbe).f, h, v.d)}
+    <g transform="translate(127 122)">${oeil}</g><g transform="translate(173 122) scale(-1 1)">${oeilD}</g>
+    <g transform="translate(126 ${o.id === 'grands' ? 99 : 102})">${sourcil}</g><g transform="translate(174 ${o.id === 'grands' ? 99 : 102}) scale(-1 1)">${sourcil}</g>
+    ${cpPar(CP_NEZ, p.nez).f(pc)}${cpPar(CP_BOUCHES, p.bouche).f(p.levres)}
+    ${opt(cpPar(CP_LUNETTES, p.lunettes).f, p.lunettesCol)}
+    ${masque(opt(co.dv, h))}${masque(opt(co.av, h))}${masque(frange)}
+    ${opt(cpPar(CP_OREILLES, p.oreilles).f, p.bijouxCol)}
+    ${opt(tete.f, p.teteCol)}
+  </svg>`;
+}
+
+// ── Palettes ──
+const CP_PEAUX   = [['#fbe3d3','Porcelaine'],['#f6d2b8','Claire'],['#efc19c','Pêche'],['#e8b48c','Dorée'],['#d99f74','Miel'],['#c58656','Caramel'],['#a96d43','Noisette'],['#8a5434','Ambrée'],['#6b3e28','Brune'],['#4a2a1e','Ébène'],['#9fc7a4','Verte'],['#a9b8e6','Bleue']];
+const CP_POILS   = [['#1f1a1e','Noir'],['#3a2620','Brun foncé'],['#5a3825','Brun'],['#8a5a35','Châtain'],['#b98a52','Blond foncé'],['#e6c27a','Blond'],['#f3e4bd','Platine'],['#a5552b','Auburn'],['#d9692c','Roux'],['#9b9aa3','Gris'],['#f2f2f5','Blanc'],['#e07aa8','Rose'],['#8a5bc7','Violet'],['#3f78c9','Bleu'],['#3aa694','Turquoise'],['#b53243','Rouge']];
+const CP_IRIS    = [['#3b2618','Brun foncé'],['#6b4a2f','Marron'],['#a8742f','Ambre'],['#7d8a3c','Noisette'],['#3f8f5c','Vert'],['#3f86b8','Bleu'],['#7fb6d9','Bleu clair'],['#7c8791','Gris'],['#8a5bc7','Violet'],['#c0392b','Rouge']];
+const CP_LEVRES  = [['#c9706a','Naturel'],['#e08f86','Rosé'],['#a8504a','Brun rosé'],['#7a3b36','Brun'],['#d13f5a','Framboise'],['#b3202e','Rouge'],['#7b2f5e','Prune'],['#2f2430','Noir']];
+const CP_TISSUS  = [['#ffffff','Blanc'],['#c9ccd3','Gris clair'],['#6d717c','Gris'],['#26232b','Noir'],['#8b5e3c','Marron'],['#e2cfae','Beige'],['#c94f4f','Rouge'],['#e58a3c','Orange'],['#f0c84b','Jaune'],['#4a7c59','Vert'],['#7fc29b','Vert clair'],['#2f8f94','Canard'],['#3f5878','Jean'],['#2f3e5c','Marine'],['#5b93d6','Bleu'],['#8a63c4','Violet'],['#e59abf','Rose'],['#8c2f4b','Bordeaux']];
+const CP_BIJOUX  = [['#e3b341','Or'],['#c7ccd6','Argent'],['#d99a86','Or rose'],['#26232b','Noir'],['#c94f4f','Rouge'],['#5b93d6','Bleu'],['#7fc29b','Vert'],['#8a63c4','Violet']];
+const CP_OUI_NON = [{id:'non', nom:'Discrets'},{id:'oui', nom:'Longs'}];
+
+// ── Onglets de l'éditeur : t = 'choix' (vignettes), 'couleur' (pastilles) ou 'multi' (plusieurs à la fois) ──
+const CP_ONGLETS = [
+  {id:'corps', nom:'Corps', vue:'tout', champs:[
+    {k:'peau', t:'couleur', nom:'Couleur de peau', l:CP_PEAUX},
+    {k:'corps', t:'choix', nom:'Silhouette', l:CP_CORPS, vue:'tout'},
+    {k:'visage', t:'choix', nom:'Forme du visage', l:CP_VISAGES, vue:'visage', sans:{frange:'aucune', tete:'rien'}}]},
+  {id:'cheveux', nom:'Cheveux', vue:'haut', champs:[
+    {k:'cheveux', t:'couleur', nom:'Couleur des cheveux', l:CP_POILS},
+    {k:'coupe', t:'choix', nom:'Coupe', l:CP_COUPES, vue:'haut', sans:{tete:'rien'}},
+    {k:'frange', t:'choix', nom:'Frange', l:CP_FRANGES, vue:'visage', sans:{tete:'rien'}, si:p => p.coupe !== 'chauve'}]},
+  {id:'yeux', nom:'Yeux', vue:'visage', champs:[
+    {k:'iris', t:'couleur', nom:'Couleur des yeux', l:CP_IRIS},
+    {k:'yeux', t:'choix', nom:'Forme des yeux', l:CP_YEUX, vue:'yeux', sans:{lunettes:'aucune', frange:'aucune'}},
+    {k:'cils', t:'choix', nom:'Cils', l:CP_OUI_NON, vue:'yeux', sans:{lunettes:'aucune', frange:'aucune'}},
+    {k:'sourcils', t:'choix', nom:'Sourcils', l:CP_SOURCILS, vue:'yeux', sans:{lunettes:'aucune', frange:'aucune'}}]},
+  {id:'nez', nom:'Nez et bouche', vue:'visage', champs:[
+    {k:'nez', t:'choix', nom:'Nez', l:CP_NEZ, vue:'nez', sans:{barbe:'aucune', lunettes:'aucune'}},
+    {k:'bouche', t:'choix', nom:'Bouche', l:CP_BOUCHES, vue:'nez', sans:{barbe:'aucune'}},
+    {k:'levres', t:'couleur', nom:'Couleur des lèvres', l:CP_LEVRES}]},
+  {id:'details', nom:'Détails', vue:'visage', champs:[
+    {k:'details', t:'multi', nom:'Détails du visage', aide:'Tu peux en cocher plusieurs.', l:CP_DETAILS, vue:'visage', sans:{frange:'aucune'}},
+    {k:'barbe', t:'choix', nom:'Barbe et moustache', l:CP_BARBES, vue:'visage'}]},
+  {id:'vetements', nom:'Vêtements', vue:'tout', champs:[
+    {k:'haut', t:'choix', nom:'Haut', l:CP_HAUTS, vue:'buste', sans:{veste:'aucune', cou:'rien'}},
+    {k:'hautCol', t:'couleur', nom:'Couleur du haut', l:CP_TISSUS},
+    {k:'motif', t:'choix', nom:'Motif du haut', l:CP_MOTIFS, vue:'buste', sans:{veste:'aucune', cou:'rien'}},
+    {k:'motifCol', t:'couleur', nom:'Couleur du motif', l:CP_TISSUS, si:p => p.motif !== 'uni'},
+    {k:'veste', t:'choix', nom:'Veste', l:CP_VESTES, vue:'buste'},
+    {k:'vesteCol', t:'couleur', nom:'Couleur de la veste', l:CP_TISSUS, si:p => p.veste !== 'aucune'},
+    {k:'bas', t:'choix', nom:'Bas', l:CP_BAS, vue:'bas', si:p => p.haut !== 'robe'},
+    {k:'basCol', t:'couleur', nom:'Couleur du bas', l:CP_TISSUS, si:p => p.haut !== 'robe'},
+    {k:'chaussures', t:'choix', nom:'Chaussures', l:CP_CHAUSSURES, vue:'pieds'},
+    {k:'chaussuresCol', t:'couleur', nom:'Couleur des chaussures', l:CP_TISSUS, si:p => p.chaussures !== 'pieds'}]},
+  {id:'accessoires', nom:'Accessoires', vue:'haut', champs:[
+    {k:'tete', t:'choix', nom:'Sur la tête', l:CP_TETES, vue:'haut'},
+    {k:'teteCol', t:'couleur', nom:"Couleur de l'accessoire de tête", l:CP_TISSUS, si:p => p.tete !== 'rien'},
+    {k:'lunettes', t:'choix', nom:'Lunettes', l:CP_LUNETTES, vue:'visage', sans:{frange:'aucune'}},
+    {k:'lunettesCol', t:'couleur', nom:'Couleur des lunettes', l:CP_TISSUS, si:p => p.lunettes !== 'aucune'},
+    {k:'oreilles', t:'choix', nom:"Boucles d'oreilles", l:CP_OREILLES, vue:'visage'},
+    {k:'cou', t:'choix', nom:'Autour du cou', l:CP_COUS, vue:'buste'},
+    {k:'bijouxCol', t:'couleur', nom:'Couleur des bijoux et du cou', l:CP_BIJOUX.concat(CP_TISSUS.filter(t => !CP_BIJOUX.some(b => b[0] === t[0]))), si:p => p.oreilles !== 'aucune' || p.cou !== 'rien'}]},
+];
+
+// ── Données ──
+function cpPersos() {
+  if (!state.margot) state.margot = {};
+  if (!state.margot.personnages) state.margot.personnages = [];
+  return state.margot.personnages;
+}
+function cpPerso(id) { return cpPersos().find(p => p.id === id) || null; }
+
+// Brouillons : ce qui n'est pas encore enregistré, gardé sur cet appareil si on quitte la page
+const CP_CLE_BROUILLONS = 'margot-personnages-brouillons';
+function cpBrouillons() { try { return JSON.parse(localStorage.getItem(CP_CLE_BROUILLONS)) || {}; } catch { return {}; } }
+function cpGarderBrouillon(cle, b) {
+  const tous = cpBrouillons();
+  if (b) tous[cle] = b; else delete tous[cle];
+  try { localStorage.setItem(CP_CLE_BROUILLONS, JSON.stringify(tous)); } catch {}
+}
+
+// ── Liste ──
+function renderPersosListe() {
+  const list = cpPersos(), br = cpBrouillons();
+  const cartes = list.map(p => `
+    <button class="cp-carte" onclick="navigate('#margot/personnages/${p.id}')">
+      <span class="cp-carte-img">${cpSvg(p.look, 'haut', p.nom)}</span>
+      <span class="cp-carte-nom">${escHtml(p.nom)}</span>
+      ${br[p.id] ? '<span class="mg-badge amber">Non enregistré</span>' : ''}
+    </button>`).join('');
+  return `
+    <div class="section-header" style="margin-bottom:14px">
+      <h2 style="font-size:1.15rem;color:var(--green-dark)">Mes personnages</h2>
+      ${list.length ? `<button class="btn btn-primary btn-sm" onclick="navigate('#margot/personnages/nouveau')">＋ Nouveau personnage</button>` : ''}
+    </div>
+    ${br.nouveau ? `
+      <div class="mg-guide-cta" onclick="navigate('#margot/personnages/nouveau')">
+        <span class="cp-mini">${cpSvg(br.nouveau.look, 'visage', 'Personnage commencé')}</span>
+        <span style="flex:1"><strong>${escHtml(br.nouveau.nom || 'Personnage commencé')}</strong><br><span class="mg-muted">Pas encore enregistré : reprendre</span></span>
+        <span style="color:var(--text-muted)">›</span>
+      </div>` : ''}
+    ${list.length ? `<div class="cp-liste">${cartes}</div>` : br.nouveau ? '' : `
+      <div class="empty-state">
+        <div class="cp-vide">${cpSvg({}, 'haut', '')}</div>
+        <p>Aucun personnage pour l'instant.</p>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="navigate('#margot/personnages/nouveau')">＋ Créer mon premier personnage</button>
+      </div>`}`;
+}
+
+// ── Éditeur ──
+let _cp = null;          // {cle, nom, notes, look, modifie}
+let _cpOnglet = 'corps';
+let _cpZoom = null;      // null = cadrage de l'onglet, sinon 'tout' ou 'visage'
+
+function renderPersoEditeur(id) {
+  const cle = id || 'nouveau', existant = id ? cpPerso(id) : null, br = cpBrouillons()[cle];
+  const src = br || existant || {nom:'', notes:'', look:{}};
+  _cp = {cle, nom:src.nom || '', notes:src.notes || '', look:Object.assign({}, CP_DEFAUT, JSON.parse(JSON.stringify(src.look || {}))), modifie:!!br};
+  _cpOnglet = 'corps'; _cpZoom = null;
+  return `
+    <div class="cp-editeur">
+      <div class="cp-scene">
+        <div class="cp-apercu" id="cp-apercu"></div>
+        <button class="btn btn-outline btn-sm cp-zoom" id="cp-zoom" onclick="cpBasculerZoom()"></button>
+      </div>
+      <div class="cp-reglages">
+        <div class="cp-onglets" id="cp-onglets"></div>
+        <div id="cp-panneau"></div>
+        <div class="mg-card" style="margin-top:18px">
+          <div class="form-group">
+            <label for="cp-nom">Son nom *</label>
+            <input type="text" id="cp-nom" maxlength="60" value="${escHtml(_cp.nom)}" oninput="cpTexte('nom',this.value)">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="cp-notes">Tes notes (optionnel)</label>
+            <textarea id="cp-notes" placeholder="Qui est ce personnage, ce que tu veux retenir…" oninput="cpTexte('notes',this.value)">${escHtml(_cp.notes)}</textarea>
+          </div>
+        </div>
+        ${existant ? `<button class="btn btn-danger btn-sm" onclick="cpSupprimer('${id}')">Supprimer ce personnage</button>` : ''}
+      </div>
+    </div>
+    <div class="cp-barre">
+      <button class="btn btn-outline" onclick="cpAnnuler()">Annuler</button>
+      <button class="btn btn-primary" onclick="cpEnregistrer()">Enregistrer</button>
+    </div>`;
+}
+
+function cpDemarrer() { cpMajOnglets(); cpMajApercu(); cpMajPanneau(); }
+
+function cpMajApercu() {
+  const el = document.getElementById('cp-apercu');
+  if (!el) return;
+  const vue = _cpZoom || CP_ONGLETS.find(o => o.id === _cpOnglet).vue;
+  el.innerHTML = cpSvg(_cp.look, vue, _cp.nom || 'Aperçu du personnage');
+  document.getElementById('cp-zoom').textContent = vue === 'tout' ? 'Voir le visage' : 'Voir en entier';
+}
+function cpBasculerZoom() {
+  const vue = _cpZoom || CP_ONGLETS.find(o => o.id === _cpOnglet).vue;
+  _cpZoom = vue === 'tout' ? 'visage' : 'tout';
+  cpMajApercu();
+}
+function cpMajOnglets() {
+  document.getElementById('cp-onglets').innerHTML = CP_ONGLETS.map(o =>
+    `<button class="filter-btn${o.id === _cpOnglet ? ' on' : ''}" aria-pressed="${o.id === _cpOnglet}" onclick="cpOuvrirOnglet('${o.id}')">${o.nom}</button>`).join('');
+}
+function cpOuvrirOnglet(id) {
+  _cpOnglet = id; _cpZoom = null;
+  const barre = document.getElementById('cp-onglets');
+  cpDemarrer();
+  const actif = barre.querySelector('.on');
+  barre.scrollLeft = Math.max(0, actif.offsetLeft - (barre.clientWidth - actif.offsetWidth) / 2);
+  window.scrollTo(0, 0);
+}
+
+function cpMajPanneau() {
+  const el = document.getElementById('cp-panneau');
+  if (!el) return;
+  const actif = document.activeElement?.dataset?.cp;
+  const look = _cp.look;
+  el.innerHTML = CP_ONGLETS.find(o => o.id === _cpOnglet).champs.filter(c => !c.si || c.si(look)).map(c => {
+    let corps;
+    if (c.t === 'couleur') {
+      const perso = !c.l.some(([h]) => h === look[c.k]);
+      corps = `<div class="cp-couleurs">${c.l.map(([h, nom]) =>
+        `<button class="cp-pastille${look[c.k] === h ? ' on' : ''}" style="background:${h}" title="${nom}" aria-label="${nom}" aria-pressed="${look[c.k] === h}" data-cp="${c.k}:${h}" onclick="cpChoisir('${c.k}','${h}')"></button>`).join('')}
+        <label class="cp-libre${perso ? ' on' : ''}" title="Choisir une autre couleur"><input type="color" value="${look[c.k]}" aria-label="${c.nom} : autre couleur" data-cp="${c.k}:libre" oninput="cpCouleurLibre('${c.k}',this.value)" onchange="cpMajPanneau()">Autre</label></div>`;
+    } else {
+      const multi = c.t === 'multi';
+      corps = `<div class="cp-vignettes">${c.l.map(o => {
+        const on = multi ? look[c.k].includes(o.id) : look[c.k] === o.id;
+        const essai = Object.assign({}, look, c.sans || {}, {[c.k]: multi ? [o.id] : o.id});
+        return `<button class="cp-vignette${on ? ' on' : ''}" aria-pressed="${on}" data-cp="${c.k}:${o.id}" onclick="${multi ? 'cpCocher' : 'cpChoisir'}('${c.k}','${o.id}')">
+          <span>${cpSvg(essai, c.vue, '')}</span>${o.nom}</button>`;
+      }).join('')}</div>`;
+    }
+    return `<section class="cp-champ"><h3>${c.nom}</h3>${c.aide ? `<p class="mg-muted">${c.aide}</p>` : ''}${corps}</section>`;
+  }).join('');
+  if (actif) el.querySelector(`[data-cp="${actif}"]`)?.focus({preventScroll:true});
+}
+
+function cpModifie() {
+  _cp.modifie = true;
+  cpGarderBrouillon(_cp.cle, {nom:_cp.nom, notes:_cp.notes, look:_cp.look});
+}
+function cpChoisir(k, v) { _cp.look[k] = v; cpModifie(); cpMajApercu(); cpMajPanneau(); }
+function cpCocher(k, v) {
+  const l = _cp.look[k];
+  cpChoisir(k, l.includes(v) ? l.filter(x => x !== v) : l.concat(v));
+}
+function cpCouleurLibre(k, v) { _cp.look[k] = v; cpModifie(); cpMajApercu(); }
+function cpTexte(k, v) { _cp[k] = v; cpModifie(); }
+
+function cpEnregistrer() {
+  const nom = _cp.nom.trim();
+  if (!nom) { alert('Donne un nom à ton personnage.'); document.getElementById('cp-nom')?.focus(); return; }
+  const list = cpPersos(), idx = list.findIndex(p => p.id === _cp.cle), date = new Date().toISOString();
+  const perso = {id: idx >= 0 ? _cp.cle : uid(), nom, notes:_cp.notes.trim(), look:_cp.look, createdAt: idx >= 0 ? list[idx].createdAt : date, updatedAt:date};
+  if (idx >= 0) list[idx] = perso; else list.push(perso);
+  cpGarderBrouillon(_cp.cle, null);
+  save();
+  showToast('✅ Personnage enregistré');
+  navigate('#margot/personnages');
+}
+function cpAnnuler() {
+  if (_cp.modifie && !confirm('Abandonner les modifications non enregistrées ?')) return;
+  cpGarderBrouillon(_cp.cle, null);
+  navigate('#margot/personnages');
+}
+function cpSupprimer(id) {
+  const p = cpPerso(id);
+  if (!p || !confirm(`Supprimer définitivement « ${p.nom} » ?`)) return;
+  state.margot.personnages = cpPersos().filter(x => x.id !== id);
+  cpGarderBrouillon(id, null);
+  save();
+  navigate('#margot/personnages');
 }
 
 // ═══════════════════════════════════════════════════════
