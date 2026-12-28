@@ -228,23 +228,28 @@ body.maison-mode #maison-app{display:block}
 .cp-vignette{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius-sm);padding:5px 4px 8px;cursor:pointer;font-family:inherit;font-size:.76rem;line-height:1.2;color:var(--text)}
 .cp-vignette span{display:block;width:100%;height:78px;overflow:hidden;border-radius:5px}
 .cp-vignette svg{display:block;width:100%;height:100%}
-.cp-vignette,.cp-pastille,.cp-libre input{scroll-margin:calc(56px + var(--cp-h) + 90px) 0 90px}
+.cp-vignette,.cp-pastille,.cp-libre,.cp-ajust input{scroll-margin:calc(56px + var(--cp-h) + 90px) 0 90px}
 .cp-vignette:hover{border-color:var(--text-muted)}
 .cp-vignette.on{border-color:var(--green);background:var(--green-light);font-weight:700;color:var(--green-dark)}
 .cp-couleurs{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .cp-pastille{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.22);cursor:pointer;padding:0}
 .cp-pastille.on{outline:3px solid var(--green);outline-offset:2px}
-.cp-libre{display:inline-flex;align-items:center;gap:7px;margin:0;height:38px;padding:0 13px 0 6px;border:1.5px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;color:var(--text);font-size:.82rem}
+.cp-libre{display:inline-flex;align-items:center;gap:7px;margin:0;height:38px;padding:0 14px 0 6px;border:1.5px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;color:var(--text);font-size:.82rem;font-weight:600;font-family:inherit}
 .cp-libre.on{border-color:var(--green);background:var(--green-light);color:var(--green-dark)}
-.cp-libre input{width:28px;height:28px;border:none;padding:0;background:none;cursor:pointer}
-.cp-carte:focus-visible,.cp-vignette:focus-visible,.cp-onglets button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cp-libre i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.22)}
+.cp-ajust{margin-top:12px;padding:14px 14px 6px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.cp-ajust label{margin-bottom:12px}
+.cp-ajust input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:16px;margin:9px 0 4px;border-radius:8px;border:1px solid rgba(0,0,0,.18);cursor:pointer;touch-action:pan-y}
+.cp-ajust input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--green-dark);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.cp-ajust input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--green-dark)}
+.cp-libre:focus-visible,.cp-ajust input:focus-visible,.cp-carte:focus-visible,.cp-vignette:focus-visible,.cp-onglets button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .cp-barre{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--border)}
 .cp-barre .btn{flex:1;max-width:220px;justify-content:center;padding:12px 18px}
 @media(min-width:760px){
   .cp-editeur{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
   .cp-scene{margin:0;top:72px;border:1px solid var(--border);border-radius:var(--radius)}
   .cp-apercu{height:min(60vh,520px);padding-bottom:40px}
-  .cp-vignette,.cp-pastille,.cp-libre input{scroll-margin:180px 0 90px}
+  .cp-vignette,.cp-pastille,.cp-libre,.cp-ajust input{scroll-margin:180px 0 90px}
   .cp-onglets{top:56px;flex-wrap:wrap;margin:-16px 0 0;padding:16px 0}
 }
 /* ── Margot — conseils d'ecriture ── */
@@ -2524,7 +2529,7 @@ function renderPersoEditeur(id) {
   const cle = id || 'nouveau', existant = id ? cpPerso(id) : null, br = cpBrouillons()[cle];
   const src = br || existant || {nom:'', notes:'', look:{}};
   _cp = {cle, nom:src.nom || '', notes:src.notes || '', look:Object.assign({}, CP_DEFAUT, JSON.parse(JSON.stringify(src.look || {}))), modifie:!!br};
-  _cpOnglet = 'corps'; _cpZoom = null;
+  _cpOnglet = 'corps'; _cpZoom = null; _cpAjust = null;
   return `
     <div class="cp-editeur">
       <div class="cp-scene">
@@ -2572,7 +2577,7 @@ function cpMajOnglets() {
     `<button class="filter-btn${o.id === _cpOnglet ? ' on' : ''}" aria-pressed="${o.id === _cpOnglet}" onclick="cpOuvrirOnglet('${o.id}')">${o.nom}</button>`).join('');
 }
 function cpOuvrirOnglet(id) {
-  _cpOnglet = id; _cpZoom = null;
+  _cpOnglet = id; _cpZoom = null; _cpAjust = null;
   const barre = document.getElementById('cp-onglets');
   cpDemarrer();
   const actif = barre.querySelector('.on');
@@ -2591,7 +2596,8 @@ function cpMajPanneau() {
       const perso = !c.l.some(([h]) => h === look[c.k]);
       corps = `<div class="cp-couleurs">${c.l.map(([h, nom]) =>
         `<button class="cp-pastille${look[c.k] === h ? ' on' : ''}" style="background:${h}" title="${nom}" aria-label="${nom}" aria-pressed="${look[c.k] === h}" data-cp="${c.k}:${h}" onclick="cpChoisir('${c.k}','${h}')"></button>`).join('')}
-        <label class="cp-libre${perso ? ' on' : ''}" title="Choisir une autre couleur"><input type="color" value="${look[c.k]}" aria-label="${c.nom} : autre couleur" data-cp="${c.k}:libre" oninput="cpCouleurLibre('${c.k}',this.value)" onchange="cpMajPanneau()">Autre</label></div>`;
+        <button class="cp-libre${perso || _cpAjust?.k === c.k ? ' on' : ''}" aria-expanded="${_cpAjust?.k === c.k}" data-cp="${c.k}:ajuster" onclick="cpOuvrirAjust('${c.k}')"><i style="background:${look[c.k]}"></i>Ajuster</button></div>
+        ${_cpAjust?.k === c.k ? cpAjustHtml(c) : ''}`;
     } else {
       const multi = c.t === 'multi';
       corps = `<div class="cp-vignettes">${c.l.map(o => {
@@ -2610,12 +2616,56 @@ function cpModifie() {
   _cp.modifie = true;
   cpGarderBrouillon(_cp.cle, {nom:_cp.nom, notes:_cp.notes, look:_cp.look});
 }
-function cpChoisir(k, v) { _cp.look[k] = v; cpModifie(); cpMajApercu(); cpMajPanneau(); }
+function cpChoisir(k, v) {
+  _cp.look[k] = v;
+  if (_cpAjust?.k === k) Object.assign(_cpAjust, cpHexVersHsl(v));
+  cpModifie(); cpMajApercu(); cpMajPanneau();
+}
 function cpCocher(k, v) {
   const l = _cp.look[k];
   cpChoisir(k, l.includes(v) ? l.filter(x => x !== v) : l.concat(v));
 }
-function cpCouleurLibre(k, v) { _cp.look[k] = v; cpModifie(); cpMajApercu(); }
+
+// ── Réglage fin d'une couleur : part toujours de la couleur sélectionnée ──
+// Teinte / intensité / clarté sont gardées à part : repasser par le gris, le noir ou le blanc ne fait pas perdre la teinte.
+let _cpAjust = null;     // {k, h, s, l} : la couleur en cours de réglage
+const CP_CURSEURS = [{c:'h', nom:'Teinte', max:360}, {c:'s', nom:'Intensité', max:100}, {c:'l', nom:'Clarté', max:100}];
+function cpHexVersHsl(hex) {
+  const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max - min, l = (max + min) / 2;
+  const h = !d ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return {h: h * 60, s: d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0, l: l * 100};
+}
+function cpHslVersHex({h, s, l}) {
+  s /= 100; l /= 100;
+  const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function cpFondCurseur(c) {
+  const a = _cpAjust;
+  const pas = c === 'h' ? [0,60,120,180,240,300,360].map(h => ({h, s:Math.max(a.s, 45), l:Math.min(Math.max(a.l, 35), 70)}))
+            : c === 's' ? [0,100].map(s => ({h:a.h, s, l:a.l}))
+            : [0,25,50,75,100].map(l => ({h:a.h, s:a.s, l}));
+  return `linear-gradient(to right,${pas.map(cpHslVersHex).join(',')})`;
+}
+function cpAjustHtml(champ) {
+  return `<div class="cp-ajust" role="group" aria-label="Ajuster : ${champ.nom}">${CP_CURSEURS.map(({c, nom, max}) => `
+    <label>${nom}<input type="range" min="0" max="${max}" step="1" value="${Math.round(_cpAjust[c])}" id="cp-aj-${c}" data-cp="${champ.k}:aj-${c}"
+      style="background:${cpFondCurseur(c)}" oninput="cpAjuster('${c}',this.value)" onchange="cpMajPanneau()"></label>`).join('')}</div>`;
+}
+function cpOuvrirAjust(k) {
+  _cpAjust = _cpAjust?.k === k ? null : Object.assign({k}, cpHexVersHsl(_cp.look[k]));
+  cpMajPanneau();
+}
+function cpAjuster(c, v) {
+  _cpAjust[c] = Number(v);
+  _cp.look[_cpAjust.k] = cpHslVersHex(_cpAjust);
+  cpModifie();
+  cpMajApercu();
+  CP_CURSEURS.forEach(x => { document.getElementById('cp-aj-' + x.c).style.background = cpFondCurseur(x.c); });
+  const pastille = document.querySelector(`[data-cp="${_cpAjust.k}:ajuster"] i`);
+  if (pastille) pastille.style.background = _cp.look[_cpAjust.k];
+}
 function cpTexte(k, v) { _cp[k] = v; cpModifie(); }
 
 function cpEnregistrer() {
